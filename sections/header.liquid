@@ -1,0 +1,112 @@
+{%- comment %}
+  Composition: nav.bordered-bar-with-meta
+  Static (NOT sticky). Issue meta in top corners (magazine cover style).
+  Catalogue: ~/Desktop/design-library/patterns/nav/_INDEX.md
+{% endcomment -%}
+<header class="nr-header" data-section-id="{{ section.id }}">
+  <div class="nr-page nr-header__meta">
+    <small class="nr-eyebrow">{{ settings.issue_number | default: 'Vol. VI' }}</small>
+    <small class="nr-eyebrow">{{ shop.name }}</small>
+    <small class="nr-eyebrow">{{ settings.issue_date | default: 'Autumn 2026' }}</small>
+  </div>
+  <div class="nr-header__rule"></div>
+  <div class="nr-page nr-header__main">
+    <a href="{{ routes.root_url }}" class="nr-header__logo">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 400 | image_tag: width: section.settings.logo_width | default: 130, alt: shop.name }}
+      {%- else -%}
+        <span class="nr-header__wordmark">{{ shop.name }}</span>
+      {%- endif -%}
+    </a>
+    <nav class="nr-header__nav" aria-label="Main">
+      {%- for link in linklists[section.settings.menu].links -%}
+        <a href="{{ link.url }}" class="nr-header__link{% if link.active %} is-active{% endif %}">{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+    <div class="nr-header__actions">
+      <a href="{{ routes.search_url }}" class="nr-header__action">Search</a>
+      {%- if customer -%}
+        <a href="{{ routes.account_url }}" class="nr-header__action">Account</a>
+      {%- else -%}
+        <a href="{{ routes.account_login_url }}" class="nr-header__action">Sign in</a>
+      {%- endif -%}
+      <button data-cart-toggle class="nr-header__action">
+        Basket
+        <span data-cart-count>({{ cart.item_count }})</span>
+      </button>
+    </div>
+  </div>
+  <div class="nr-header__rule"></div>
+</header>
+
+{% stylesheet %}
+.nr-header { background: var(--nr-paper); }
+.nr-header__meta {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  padding-block: var(--nr-space-3);
+  align-items: center;
+  text-align: center;
+}
+.nr-header__meta small:first-child { text-align: left; }
+.nr-header__meta small:last-child { text-align: right; }
+.nr-header__rule { height: 1px; background: var(--nr-ink); }
+.nr-header__main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding-block: var(--nr-space-4);
+}
+.nr-header__logo { font-family: var(--nr-serif); }
+.nr-header__wordmark {
+  font-family: var(--nr-serif);
+  font-size: 1.75rem;
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+.nr-header__nav {
+  display: flex;
+  gap: var(--nr-space-6);
+  justify-content: center;
+}
+.nr-header__link {
+  font-size: var(--nr-fs-sm);
+  letter-spacing: 0.02em;
+  color: var(--nr-ink-soft);
+  text-decoration: none;
+  transition: color var(--nr-dur) var(--nr-ease);
+}
+.nr-header__link:hover, .nr-header__link.is-active { color: var(--nr-ink); }
+.nr-header__actions {
+  display: flex;
+  gap: var(--nr-space-4);
+  justify-content: flex-end;
+  align-items: center;
+}
+.nr-header__action {
+  font-size: var(--nr-fs-sm);
+  color: var(--nr-ink-soft);
+  background: none; border: 0; padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color var(--nr-dur) var(--nr-ease);
+}
+.nr-header__action:hover { color: var(--nr-accent); }
+
+@media (max-width: 768px) {
+  .nr-header__main { grid-template-columns: 1fr auto; }
+  .nr-header__nav { display: none; }
+  .nr-header__actions { font-size: var(--nr-fs-xs); gap: var(--nr-space-3); }
+}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 240, "step": 5, "default": 130 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

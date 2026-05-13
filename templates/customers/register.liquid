@@ -1,0 +1,14 @@
+<section class="nr-section"><div class="nr-page nr-page--narrow">
+  <header><span class="nr-eyebrow">Account</span><h1 class="nr-display">Create account</h1></header>
+  <div class="nr-rule"></div>
+  {%- form 'create_customer', class: 'nr-auth' -%}
+    {{ form.errors | default_errors }}
+    <label class="nr-eyebrow">First name <input class="nr-input" name="customer[first_name]" type="text"></label>
+    <label class="nr-eyebrow">Last name <input class="nr-input" name="customer[last_name]" type="text"></label>
+    <label class="nr-eyebrow">Email <input class="nr-input" name="customer[email]" type="email" required></label>
+    <label class="nr-eyebrow">Password <input class="nr-input" name="customer[password]" type="password" required></label>
+    <button type="submit" class="nr-btn">Create</button>
+    <p class="nr-auth__alt"><a class="nr-link" href="{{ routes.account_login_url }}">Have an account? Sign in</a></p>
+  {%- endform -%}
+</div></section>
+<style>.nr-auth { display: grid; gap: var(--nr-space-4); margin-top: var(--nr-space-4); } .nr-auth label { display: grid; gap: var(--nr-space-1); }</style>

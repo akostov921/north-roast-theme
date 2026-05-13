@@ -1,0 +1,55 @@
+{%- comment %} North Roast product card — magazine catalogue style. Editorial title. {%- endcomment -%}
+{%- assign aspect = aspect | default: 'native' -%}
+<a class="nr-card nr-reveal" href="{{ product.url }}">
+  <div class="nr-card__media nr-card__media--{{ aspect }}">
+    {%- if product.featured_image -%}
+      {%- assign card_alt = product.title | escape -%}
+      {{ product.featured_image | image_url: width: 800 | image_tag:
+          loading: 'lazy',
+          widths: '300,500,800',
+          sizes: '(min-width: 880px) 30vw, 50vw',
+          alt: card_alt,
+          class: 'nr-card__img' }}
+    {%- else -%}
+      <span class="nr-card__ph">—</span>
+    {%- endif -%}
+  </div>
+  <div class="nr-card__body">
+    {%- if product.vendor != blank -%}
+      <small class="nr-card__author nr-italic">{{ product.vendor }}</small>
+    {%- endif -%}
+    <h3 class="nr-card__title">{{ product.title }}</h3>
+    <span class="nr-card__price">{{ product.price | money_without_trailing_zeros }}</span>
+  </div>
+</a>
+
+{% stylesheet %}
+.nr-card { display: block; color: inherit; }
+.nr-card__media { background: var(--nr-paper-2); overflow: hidden; }
+.nr-card__media--native { aspect-ratio: auto; }
+.nr-card__media--cover { aspect-ratio: 3 / 4; }
+.nr-card__media--square { aspect-ratio: 1 / 1; }
+.nr-card__img { width: 100%; height: 100%; object-fit: cover; transition: opacity var(--nr-dur-slow) var(--nr-ease); }
+.nr-card:hover .nr-card__img { opacity: 0.88; }
+.nr-card__ph {
+  display: grid; place-items: center;
+  aspect-ratio: 3 / 4;
+  color: var(--nr-ink-muted);
+  font-family: var(--nr-serif); font-size: 2rem;
+}
+.nr-card__body {
+  padding-top: var(--nr-space-3);
+  padding-bottom: var(--nr-space-5);
+  border-bottom: 1px solid var(--nr-rule);
+}
+.nr-card__author { color: var(--nr-ink-muted); font-size: var(--nr-fs-xs); display: block; }
+.nr-card__title {
+  font-family: var(--nr-serif); font-weight: 400; font-size: 1.0625rem;
+  line-height: 1.18; margin-top: 4px;
+}
+.nr-card__price {
+  display: block; margin-top: var(--nr-space-2);
+  font-family: var(--nr-sans); font-size: var(--nr-fs-sm);
+  color: var(--nr-ink-soft); font-feature-settings: "tnum";
+}
+{% endstylesheet %}

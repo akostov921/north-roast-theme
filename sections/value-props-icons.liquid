@@ -1,0 +1,37 @@
+{%- comment %} Value-props icon row — 3-4 quick-claim columns under hero {% endcomment -%}
+<section class="nr-vp nr-section" data-section-id="{{ section.id }}">
+  <div class="nr-page">
+    <div class="nr-vp__grid">
+      {%- for block in section.blocks -%}
+        <div class="nr-vp__item" {{ block.shopify_attributes }}>
+          <div class="nr-vp__icon">{%- if block.settings.icon_svg != blank -%}{{ block.settings.icon_svg }}{%- else -%}◦{%- endif -%}</div>
+          <h3 class="nr-vp__heading">{{ block.settings.heading }}</h3>
+          <p class="nr-vp__body">{{ block.settings.body }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% stylesheet %}
+.nr-vp__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; padding-block: 2rem; }
+.nr-vp__item { display: grid; gap: 0.5rem; }
+.nr-vp__icon { font-size: 2rem; }
+.nr-vp__heading { font-size: 1rem; font-weight: 600; }
+.nr-vp__body { font-size: 0.9375rem; line-height: 1.55; opacity: 0.8; max-width: 28ch; }
+{% endstylesheet %}
+{% schema %}
+{ "name": "Value props (icons)", "tag": "section", "settings": [], "blocks": [
+  { "type": "item", "name": "Item", "settings": [
+    { "type": "textarea", "id": "icon_svg", "label": "Icon (inline SVG OR emoji)", "default": "◦" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made with care" },
+    { "type": "textarea", "id": "body", "label": "Body", "default": "A short claim — under 20 words ideally." }
+  ]}
+], "max_blocks": 6, "presets": [
+  { "name": "Value props (icons)", "blocks": [
+    { "type": "item", "settings": { "heading": "Slow-batched" } },
+    { "type": "item", "settings": { "heading": "Cruelty-free" } },
+    { "type": "item", "settings": { "heading": "Made in small studios" } },
+    { "type": "item", "settings": { "heading": "Free shipping over $50" } }
+  ]}
+]}
+{% endschema %}

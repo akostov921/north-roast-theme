@@ -1,0 +1,32 @@
+<article class="nr-article nr-section">
+  <div class="nr-page nr-page--narrow">
+    <header class="nr-article__head">
+      <small class="nr-eyebrow">{{ article.published_at | date: '%B %-d, %Y' }} · {{ blog.title }}</small>
+      <h1 class="nr-display nr-article__title">{{ article.title }}</h1>
+      {%- if article.user.first_name -%}
+        <p class="nr-italic">By {{ article.user.first_name }} {{ article.user.last_name }}</p>
+      {%- endif -%}
+    </header>
+    {%- if article.image -%}
+      <figure class="nr-article__hero">
+        {{ article.image | image_url: width: 1400 | image_tag: loading: 'eager', widths: '720,1100,1400,1800', alt: article.title | escape }}
+      </figure>
+    {%- endif -%}
+    <div class="nr-article__body">{{ article.content }}</div>
+  </div>
+</article>
+
+{% stylesheet %}
+.nr-article__head { display: grid; gap: var(--nr-space-3); margin-bottom: var(--nr-space-7); }
+.nr-article__title { margin-top: var(--nr-space-2); }
+.nr-article__hero { margin: var(--nr-space-6) 0; }
+.nr-article__hero img { width: 100%; }
+.nr-article__body { font-size: 1.0625rem; line-height: 1.75; color: var(--nr-ink-soft); }
+.nr-article__body p { margin-bottom: var(--nr-space-4); }
+.nr-article__body p:first-of-type::first-letter { font-family: var(--nr-serif); font-size: 4em; line-height: 0.85; float: left; padding-right: 0.15em; padding-top: 0.05em; }
+.nr-article__body h2, .nr-article__body h3 { font-family: var(--nr-serif); color: var(--nr-ink); margin-top: var(--nr-space-6); margin-bottom: var(--nr-space-3); }
+.nr-article__body a { color: var(--nr-accent); border-bottom: 1px solid currentColor; }
+.nr-article__body blockquote { font-family: var(--nr-serif); font-style: italic; font-size: 1.5rem; line-height: 1.35; border-left: 1px solid var(--nr-ink); padding-left: var(--nr-space-5); margin-block: var(--nr-space-5); color: var(--nr-ink); }
+{% endstylesheet %}
+
+{% schema %}{ "name": "Article", "tag": "article" }{% endschema %}

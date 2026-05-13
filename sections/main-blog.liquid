@@ -1,0 +1,38 @@
+<section class="nr-blog nr-section">
+  <div class="nr-page">
+    <header><span class="nr-eyebrow">Journal</span><h1 class="nr-display">{{ blog.title }}</h1></header>
+    <div class="nr-rule"></div>
+    <ul class="nr-blog__list">
+      {%- paginate blog.articles by 12 -%}
+        {%- for article in blog.articles -%}
+          <li class="nr-blog__item">
+            <a href="{{ article.url }}" class="nr-blog__link">
+              {%- if article.image -%}
+                {{ article.image | image_url: width: 800 | image_tag: class: 'nr-blog__img', loading: 'lazy', widths: '480,720,800,1200', alt: article.title | escape }}
+              {%- endif -%}
+              <div class="nr-blog__meta">
+                <small class="nr-eyebrow">{{ article.published_at | date: '%B %-d, %Y' }}</small>
+                <h2 class="nr-h2 nr-blog__title">{{ article.title }}</h2>
+                <p class="nr-blog__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+                <span class="nr-link">Read essay</span>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endpaginate -%}
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+.nr-blog__list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--nr-space-8); margin-top: var(--nr-space-6); }
+.nr-blog__item { padding-bottom: var(--nr-space-7); border-bottom: 1px solid var(--nr-rule); }
+.nr-blog__link { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--nr-space-6); color: inherit; }
+.nr-blog__img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; }
+.nr-blog__meta { display: grid; gap: var(--nr-space-3); align-content: start; }
+.nr-blog__title { margin-top: var(--nr-space-1); }
+.nr-blog__excerpt { color: var(--nr-ink-soft); line-height: 1.6; max-width: 56ch; }
+@media (max-width: 720px) { .nr-blog__link { grid-template-columns: 1fr; } }
+{% endstylesheet %}
+
+{% schema %}{ "name": "Blog", "tag": "section" }{% endschema %}

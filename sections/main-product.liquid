@@ -1,0 +1,181 @@
+{%- comment %}
+  Composition: pdp.magazine.image-bleed-with-side-margin
+  Image gallery takes ~65% width and bleeds left; info is a thin side caption.
+  Catalogue: ~/Desktop/design-library/compositions/pdp/03-magazine-side-margin.md
+{% endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<section class="nr-pdp nr-section" data-section-id="{{ section.id }}">
+  <div class="nr-pdp__grid">
+    <div class="nr-pdp__media">
+      <div class="nr-pdp__hero">
+        {%- if product.featured_image -%}
+          {%- assign pdp_alt = product.title | escape -%}
+          {{ product.featured_image | image_url: width: 1400 | image_tag:
+              loading: 'eager', widths: '500,800,1100,1400',
+              sizes: '(min-width: 880px) 60vw, 100vw',
+              alt: pdp_alt, class: 'nr-pdp__hero-img' }}
+        {%- else -%}
+          <div class="nr-pdp__placeholder">—</div>
+        {%- endif -%}
+      </div>
+      {%- if product.media.size > 1 -%}
+        <div class="nr-pdp__thumbs">
+          {%- for media in product.media offset: 1 limit: 4 -%}
+            {%- if media.media_type == 'image' -%}
+              {{ media | image_url: width: 600 | image_tag: loading: 'lazy', class: 'nr-pdp__thumb' }}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <aside class="nr-pdp__caption">
+      <small class="nr-eyebrow">{{ product.type | default: 'Title' }}</small>
+      <h1 class="nr-display nr-pdp__title">{{ product.title }}</h1>
+      {%- if product.vendor != blank -%}
+        <p class="nr-pdp__author nr-italic">by {{ product.vendor }}</p>
+      {%- endif -%}
+      <div class="nr-pdp__price">{{ current_variant.price | money_without_trailing_zeros }}</div>
+
+      {%- if product.description != blank -%}
+        <div class="nr-pdp__desc">{{ product.description }}</div>
+      {%- endif -%}
+
+      <dl class="nr-pdp__specs">
+        {%- assign pages = product.metafields.book.page_count -%}
+        {%- assign format = product.metafields.book.format -%}
+        {%- assign year = product.metafields.book.publication_year -%}
+        {%- if pages -%}<dt>Pages</dt><dd>{{ pages }}</dd>{%- endif -%}
+        {%- if format -%}<dt>Format</dt><dd>{{ format }}</dd>{%- else -%}<dt>Format</dt><dd>Paperback</dd>{%- endif -%}
+        {%- if year -%}<dt>First published</dt><dd>{{ year }}</dd>{%- endif -%}
+        <dt>Imprint</dt><dd>{{ shop.name }}</dd>
+      </dl>
+
+      <nr-product-form>
+        {%- form 'product', product, class: 'nr-pdp__form' -%}
+          {%- if product.has_only_default_variant == false -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="nr-pdp__option">
+                <legend class="nr-eyebrow">{{ option.name }}</legend>
+                <div class="nr-pdp__option-row">
+                  {%- for value in option.values -%}
+                    <label class="nr-pdp__chip">
+                      <input type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}"
+                             {% if option.selected_value == value %}checked{% endif %}>
+                      <span>{{ value }}</span>
+                    </label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endif -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="nr-btn nr-pdp__buy" {% unless current_variant.available %}disabled{% endunless %}>
+            {%- if current_variant.available -%}Add to basket{%- else -%}Sold out{%- endif -%}
+          </button>
+        {%- endform -%}
+      </nr-product-form>
+    </aside>
+  </div>
+</section>
+
+{% stylesheet %}
+.nr-pdp__grid {
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: 0; /* image bleeds LEFT */
+  align-items: start;
+}
+.nr-pdp__media {
+  display: grid; gap: var(--nr-space-3);
+}
+.nr-pdp__hero-img,
+.nr-pdp__thumb {
+  width: 100%;
+  background: var(--nr-paper-2);
+  display: block;
+}
+.nr-pdp__hero-img { aspect-ratio: 3 / 4; object-fit: cover; }
+.nr-pdp__placeholder {
+  aspect-ratio: 3 / 4;
+  background: var(--nr-paper-2);
+  display: grid; place-items: center;
+  font-family: var(--nr-serif); font-size: 3rem; color: var(--nr-ink-muted);
+}
+.nr-pdp__thumbs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--nr-space-3);
+}
+.nr-pdp__thumb { aspect-ratio: 1 / 1; object-fit: cover; }
+
+.nr-pdp__caption {
+  position: sticky;
+  top: 100px;
+  padding: var(--nr-space-7) var(--nr-page-gutter) var(--nr-space-7) var(--nr-space-7);
+  display: grid;
+  gap: var(--nr-space-4);
+}
+.nr-pdp__title { font-size: clamp(2rem, 3vw + 0.25rem, 3.25rem); line-height: 1.05; letter-spacing: -0.02em; }
+.nr-pdp__author {
+  font-family: var(--nr-serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--nr-ink-soft);
+}
+.nr-pdp__price {
+  font-family: var(--nr-serif);
+  font-size: 1.25rem;
+  padding-block: var(--nr-space-3);
+  border-block: 1px solid var(--nr-rule);
+}
+.nr-pdp__desc {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--nr-ink-soft);
+}
+.nr-pdp__desc p { margin-bottom: var(--nr-space-3); }
+.nr-pdp__specs {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--nr-space-2) var(--nr-space-4);
+  padding-block: var(--nr-space-3);
+  border-block: 1px solid var(--nr-rule);
+  font-size: var(--nr-fs-sm);
+  font-feature-settings: "tnum", "onum";
+}
+.nr-pdp__specs dt { color: var(--nr-ink-muted); text-transform: uppercase; font-size: var(--nr-fs-xs); letter-spacing: 0.08em; align-self: center; }
+.nr-pdp__specs dd { margin: 0; }
+.nr-pdp__option { border: 0; padding: 0; margin: 0; display: grid; gap: var(--nr-space-2); margin-bottom: var(--nr-space-3); }
+.nr-pdp__option-row { display: flex; gap: var(--nr-space-2); flex-wrap: wrap; }
+.nr-pdp__chip { position: relative; cursor: pointer; }
+.nr-pdp__chip input { position: absolute; opacity: 0; pointer-events: none; }
+.nr-pdp__chip span {
+  display: inline-flex;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--nr-rule);
+  font-size: var(--nr-fs-sm);
+  font-family: var(--nr-sans);
+  transition: all var(--nr-dur) var(--nr-ease);
+}
+.nr-pdp__chip input:checked + span {
+  background: var(--nr-ink);
+  color: var(--nr-paper);
+  border-color: var(--nr-ink);
+}
+.nr-pdp__buy { width: 100%; justify-content: center; }
+.nr-pdp__buy[disabled] { opacity: 0.5; cursor: not-allowed; }
+
+@media (max-width: 880px) {
+  .nr-pdp__grid { grid-template-columns: 1fr; }
+  .nr-pdp__caption { position: static; padding: var(--nr-space-5) var(--nr-page-gutter); }
+}
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Product", "tag": "section" }
+{% endschema %}

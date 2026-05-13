@@ -1,0 +1,77 @@
+{%- comment %}
+  Composition: collection.masonry.pinterest
+  Variable-height book covers in 3-4 col masonry — natural for varied cover sizes.
+  Different from Storynest (editorial-mixed) and Puffypaw (uniform-4).
+  Catalogue: ~/Desktop/design-library/compositions/product-grid/03-masonry.md
+{% endcomment -%}
+<section class="nr-coll nr-section" data-section-id="{{ section.id }}">
+  <div class="nr-page">
+    <header class="nr-coll__head nr-reveal">
+      <div>
+        <span class="nr-eyebrow">Catalogue</span>
+        <h1 class="nr-display nr-coll__title">{{ collection.title }}</h1>
+        {%- if collection.description != blank -%}
+          <p class="nr-lead nr-coll__desc">{{ collection.description }}</p>
+        {%- endif -%}
+      </div>
+      <div class="nr-coll__count">
+        <small class="nr-eyebrow">{{ collection.products_count }} title{% unless collection.products_count == 1 %}s{% endunless %}</small>
+      </div>
+    </header>
+    <div class="nr-rule"></div>
+
+    {%- if collection.products.size > 0 -%}
+      <div class="nr-coll__masonry">
+        {%- paginate collection.products by 30 -%}
+          {%- for product in collection.products -%}
+            {% render 'product-card', product: product, aspect: 'native' %}
+          {%- endfor -%}
+        {%- endpaginate -%}
+      </div>
+      {%- if paginate.pages > 1 -%}
+        <nav class="nr-coll__pager" aria-label="Pagination">
+          {%- if paginate.previous -%}<a class="nr-link" href="{{ paginate.previous.url }}">← Previous</a>{%- endif -%}
+          <span class="nr-eyebrow">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+          {%- if paginate.next -%}<a class="nr-link" href="{{ paginate.next.url }}">Next →</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+    {%- else -%}
+      <p class="nr-coll__empty">Nothing in this collection yet. <a class="nr-link" href="{{ routes.all_products_collection_url }}">Read the full catalogue</a></p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.nr-coll__head {
+  display: flex; justify-content: space-between; align-items: end;
+  gap: var(--nr-space-4);
+  padding-bottom: var(--nr-space-4);
+}
+.nr-coll__title { margin-top: var(--nr-space-2); }
+.nr-coll__desc { max-width: 56ch; margin-top: var(--nr-space-3); }
+.nr-coll__masonry {
+  column-count: 4;
+  column-gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  margin-top: var(--nr-space-6);
+}
+.nr-coll__masonry > * {
+  break-inside: avoid;
+  margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem);
+  display: block;
+}
+.nr-coll__pager {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: var(--nr-space-7);
+  padding-top: var(--nr-space-5);
+  border-top: 1px solid var(--nr-rule);
+}
+.nr-coll__empty { padding-block: var(--nr-space-8); text-align: center; color: var(--nr-ink-soft); }
+
+@media (max-width: 1100px) { .nr-coll__masonry { column-count: 3; } }
+@media (max-width: 720px)  { .nr-coll__masonry { column-count: 2; } }
+@media (max-width: 420px)  { .nr-coll__masonry { column-count: 1; } }
+{% endstylesheet %}
+
+{% schema %}
+{ "name": "Collection", "tag": "section" }
+{% endschema %}

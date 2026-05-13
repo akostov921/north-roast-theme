@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift card — {{ shop.name }}</title>
+{{ 'base.css' | asset_url | stylesheet_tag }}</head>
+<body><main class="nr-page nr-page--narrow nr-section">
+  <header style="text-align: center;"><span class="nr-eyebrow">{{ shop.name }}</span><h1 class="nr-display">Gift card</h1></header>
+  <div style="border: 1px solid var(--nr-ink); padding: var(--nr-space-7); margin-top: var(--nr-space-6); text-align: center;">
+    <span class="nr-eyebrow">Value</span>
+    <p class="nr-display" style="font-size: 4rem; color: var(--nr-accent);">{{ gift_card.balance | money_without_trailing_zeros }}</p>
+    <p style="margin-top: 1rem;"><strong>Code</strong><br><code style="background: var(--nr-paper-2); padding: 0.5rem 1rem; letter-spacing: 0.08em; font-family: monospace;">{{ gift_card.code | format_code }}</code></p>
+    {%- if gift_card.expires_on -%}<small>Expires {{ gift_card.expires_on | date: '%B %-d, %Y' }}</small>{%- endif -%}
+    <p style="margin-top: 1.5rem;"><a class="nr-btn" href="{{ shop.url }}">Choose a book</a></p>
+  </div>
+</main></body></html>

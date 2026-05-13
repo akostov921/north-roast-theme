@@ -1,0 +1,17 @@
+{%- comment %}
+  State pattern: 404-editorial-quiet (different from Storynest's narrative-warm).
+  Catalogue: ~/Desktop/design-library/patterns/states/_INDEX.md
+{% endcomment -%}
+<section class="nr-404 nr-section--ample">
+  <div class="nr-page nr-page--narrow nr-404__inner">
+    <span class="nr-eyebrow">404</span>
+    <h1 class="nr-display nr-italic">Page not found.</h1>
+    <p class="nr-lead">{{ 'general.404.subtext' | t }}</p>
+    <a class="nr-link" href="{{ routes.root_url }}">{{ 'general.404.link' | t }}</a>
+  </div>
+</section>
+<style>
+  .nr-404__inner { text-align: left; display: grid; gap: var(--nr-space-4); }
+</style>
+
+{% schema %}{ "name": "404", "tag": "section" }{% endschema %}

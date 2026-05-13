@@ -1,0 +1,74 @@
+<section class="nr-cart nr-section" data-section-id="{{ section.id }}">
+  <div class="nr-page nr-page--narrow">
+    <header><span class="nr-eyebrow">Basket</span><h1 class="nr-h1">Your basket</h1></header>
+    <div class="nr-rule"></div>
+    {%- if cart.item_count > 0 -%}
+      {%- form 'cart', cart -%}
+        <ul class="nr-cart__items">
+          {%- for item in cart.items -%}
+            <li class="nr-cart__row" data-key="{{ item.key }}">
+              <a href="{{ item.url }}" class="nr-cart__media">
+                {%- if item.image -%}{{ item.image | image_url: width: 200 | image_tag: loading: 'lazy', alt: item.title | escape }}{%- else -%}<span>—</span>{%- endif -%}
+              </a>
+              <div class="nr-cart__meta">
+                <a href="{{ item.url }}" class="nr-h3">{{ item.product.title }}</a>
+                {%- if item.product.vendor != blank -%}<small class="nr-italic">{{ item.product.vendor }}</small>{%- endif -%}
+                {%- if item.variant.title != 'Default Title' -%}<small>{{ item.variant.title }}</small>{%- endif -%}
+              </div>
+              <div class="nr-cart__qty">
+                <input type="number" name="updates[{{ item.key }}]" value="{{ item.quantity }}" min="0" aria-label="Quantity">
+                <a href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity=0" class="nr-cart__remove">Remove</a>
+              </div>
+              <div class="nr-cart__price">{{ item.final_line_price | money_without_trailing_zeros }}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <footer class="nr-cart__foot">
+          <div class="nr-cart__subtotal">
+            <span class="nr-eyebrow">Subtotal</span>
+            <strong class="nr-h2">{{ cart.total_price | money_with_currency }}</strong>
+            <small>Tax and shipping calculated at checkout.</small>
+          </div>
+          <div class="nr-cart__actions">
+            <button type="submit" name="update" class="nr-btn nr-btn--ghost">Update</button>
+            <button type="submit" name="checkout" class="nr-btn">Checkout</button>
+          </div>
+        </footer>
+      {%- endform -%}
+    {%- else -%}
+      <div class="nr-cart__empty">
+        <p class="nr-display">An empty page.</p>
+        <p class="nr-lead">It has its own beauty, but you probably wanted books.</p>
+        <a class="nr-link" href="{{ routes.all_products_collection_url }}">Read the catalogue</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.nr-cart__items { list-style: none; padding: 0; margin: 0; }
+.nr-cart__row {
+  display: grid; grid-template-columns: 80px 1fr auto auto;
+  gap: var(--nr-space-4);
+  padding-block: var(--nr-space-4);
+  border-bottom: 1px solid var(--nr-rule);
+  align-items: center;
+}
+.nr-cart__media img { width: 100%; aspect-ratio: 3/4; object-fit: cover; background: var(--nr-paper-2); }
+.nr-cart__media span { display: grid; place-items: center; aspect-ratio: 3/4; background: var(--nr-paper-2); font-family: var(--nr-serif); }
+.nr-cart__meta { display: grid; gap: var(--nr-space-1); }
+.nr-cart__meta a { color: inherit; }
+.nr-cart__meta small { color: var(--nr-ink-muted); font-size: var(--nr-fs-sm); }
+.nr-cart__qty input { width: 60px; padding: 0.3rem; border: 1px solid var(--nr-rule); font: inherit; text-align: center; }
+.nr-cart__qty { display: grid; gap: var(--nr-space-1); justify-items: end; }
+.nr-cart__remove { color: var(--nr-ink-muted); font-size: var(--nr-fs-xs); text-decoration: underline; }
+.nr-cart__price { font-family: var(--nr-serif); font-size: 1.125rem; }
+.nr-cart__foot { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: var(--nr-space-4); margin-top: var(--nr-space-5); }
+.nr-cart__subtotal { display: grid; gap: var(--nr-space-1); }
+.nr-cart__subtotal small { color: var(--nr-ink-muted); font-size: var(--nr-fs-sm); }
+.nr-cart__actions { display: flex; gap: var(--nr-space-3); }
+.nr-cart__empty { text-align: center; padding-block: var(--nr-space-9); display: grid; gap: var(--nr-space-4); justify-items: center; }
+@media (max-width: 640px) { .nr-cart__row { grid-template-columns: 60px 1fr; row-gap: var(--nr-space-2); } .nr-cart__qty, .nr-cart__price { grid-column: 2; } }
+{% endstylesheet %}
+
+{% schema %}{ "name": "Cart", "tag": "section" }{% endschema %}

@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero"
+    },
+    "social_proof_marquee": {
+      "type": "social-proof-marquee"
+    },
+    "value_props_icons": {
+      "type": "value-props-icons"
+    },
+    "featured_collection_band": {
+      "type": "featured-collection-band"
+    },
+    "editorial_image_with_text": {
+      "type": "editorial-image-with-text"
+    },
+    "ingredient_callout": {
+      "type": "ingredient-callout"
+    }
+  },
+  "order": [
+    "hero",
+    "social_proof_marquee",
+    "value_props_icons",
+    "featured_collection_band",
+    "editorial_image_with_text",
+    "ingredient_callout"
+  ]
+}

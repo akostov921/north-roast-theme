@@ -1,0 +1,16 @@
+<section class="nr-section"><div class="nr-page nr-page--narrow">
+  <header><span class="nr-eyebrow">Account</span><h1 class="nr-display">Addresses</h1></header>
+  {%- for address in customer.addresses -%}
+    <article class="nr-addr"><p>{{ address | format_address }}</p><a class="nr-link" href="{{ address.url }}">Edit</a></article>
+  {%- endfor -%}
+  {%- form 'customer_address', customer.new_address -%}
+    <h2 class="nr-h3" style="margin-top: var(--nr-space-6);">Add new</h2>
+    <label class="nr-eyebrow">First <input class="nr-input" name="address[first_name]"></label>
+    <label class="nr-eyebrow">Last <input class="nr-input" name="address[last_name]"></label>
+    <label class="nr-eyebrow">Address <input class="nr-input" name="address[address1]"></label>
+    <label class="nr-eyebrow">City <input class="nr-input" name="address[city]"></label>
+    <label class="nr-eyebrow">Country <input class="nr-input" name="address[country]"></label>
+    <button type="submit" class="nr-btn" style="margin-top: var(--nr-space-3);">Save</button>
+  {%- endform -%}
+</div></section>
+<style>.nr-addr { padding: var(--nr-space-3) 0; border-bottom: 1px solid var(--nr-rule); } label { display: grid; gap: 0.25rem; margin: 0.5rem 0; }</style>

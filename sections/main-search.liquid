@@ -1,0 +1,39 @@
+<section class="nr-search nr-section">
+  <div class="nr-page nr-page--narrow">
+    <header><span class="nr-eyebrow">Search</span>
+      <h1 class="nr-h1">{%- if search.performed -%}Results for "{{ search.terms | escape }}"{%- else -%}Search the catalogue{%- endif -%}</h1>
+    </header>
+    <form action="{{ routes.search_url }}" method="get" class="nr-search__form">
+      <label class="nr-vh" for="q">Search</label>
+      <input id="q" type="search" name="q" value="{{ search.terms | escape }}" class="nr-input" placeholder="{{ 'general.search.placeholder' | t }}" autofocus>
+      <button type="submit" class="nr-link">Search</button>
+    </form>
+    <div class="nr-rule"></div>
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+        <div class="nr-search__list">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              {% render 'product-card', product: item, aspect: 'cover' %}
+            {%- else -%}
+              <a class="nr-search__item" href="{{ item.url }}">
+                <small class="nr-eyebrow">{{ item.object_type }}</small>
+                <strong class="nr-h3">{{ item.title }}</strong>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p>{{ 'general.search.no_results_html' | t: terms: search.terms }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+.nr-search__form { display: grid; grid-template-columns: 1fr auto; gap: var(--nr-space-3); align-items: end; margin-top: var(--nr-space-4); }
+.nr-search__list { display: grid; gap: var(--nr-space-5); margin-top: var(--nr-space-5); }
+.nr-search__item { display: grid; gap: var(--nr-space-1); padding-block: var(--nr-space-3); border-bottom: 1px solid var(--nr-rule); }
+{% endstylesheet %}
+
+{% schema %}{ "name": "Search", "tag": "section" }{% endschema %}

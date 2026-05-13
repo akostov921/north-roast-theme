@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="nr-html">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="{{ settings.color_theme | default: '#f5efe4' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" href="{{ settings.favicon | image_url: width: 64 }}" type="image/png">
+    {%- endif -%}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandway:wght@400;500;600;700&family=ABC+Marfa+Regular:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} — tagged "{{ current_tags | join: ', ' }}"{%- endif -%}
+      {%- if current_page != 1 %} — Page {{ current_page }}{%- endif -%}
+      {%- unless page_title contains shop.name %} — {{ shop.name }}{%- endunless -%}
+    </title>
+
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+
+  <body class="nr-body template-{{ template | replace: '.', '-' | handleize }}">
+    <a class="nr-vh" href="#nr-main">Skip to content</a>
+
+    {% sections 'header-group' %}
+
+    <main id="nr-main" role="main">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    <nr-cart-drawer></nr-cart-drawer>
+
+    <script src="{{ 'theme.js' | asset_url }}" type="module" defer></script>
+  </body>
+</html>
